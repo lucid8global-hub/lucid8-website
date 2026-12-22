@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Play, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 const rightHighlights = [
   {
@@ -52,9 +52,6 @@ export default function LatestHighlights() {
                 <div className="text-sm font-bold text-white/95 leading-snug max-w-[80%]">
                   AI &amp; Ledger Concurrency
                 </div>
-                <div className="absolute right-3 bottom-3 w-8 h-8 rounded-full bg-white/90 text-[#111827] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                </div>
               </div>
               <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                 <div className="space-y-1.5">
@@ -82,9 +79,6 @@ export default function LatestHighlights() {
                   <div className="h-10 rounded bg-white/15 border border-white/25" />
                   <div className="h-10 rounded bg-white/25 border border-white/30" />
                   <div className="h-10 rounded bg-white/15 border border-white/25" />
-                </div>
-                <div className="absolute right-3 bottom-3 w-8 h-8 rounded-full bg-white/90 text-[#111827] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                 </div>
               </div>
               <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
