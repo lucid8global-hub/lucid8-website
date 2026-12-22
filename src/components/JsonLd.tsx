@@ -26,10 +26,32 @@ export function getOrganizationSchema() {
     email: siteConfig.email,
     telephone: siteConfig.phone,
     description: siteConfig.description,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.address.streetAddress,
+      addressLocality: siteConfig.address.addressLocality,
+      addressRegion: siteConfig.address.addressRegion,
+      postalCode: siteConfig.address.postalCode,
+      addressCountry: siteConfig.address.addressCountry
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: siteConfig.phone,
+      email: siteConfig.email,
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["English", "Malayalam", "Hindi", "Kannada"]
+    },
     sameAs: [
       siteConfig.socialLinks.github,
       siteConfig.socialLinks.whatsapp
     ],
+    subjectOf: siteConfig.developedPlatforms.map((platform) => ({
+      "@type": "WebSite",
+      name: platform.name,
+      url: platform.url,
+      description: platform.description
+    })),
     areaServed: [
       {
         "@type": "State",

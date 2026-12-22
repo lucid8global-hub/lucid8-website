@@ -41,6 +41,24 @@ export const siteConfig = {
     "Cloud & DevOps Engineering"
   ],
 
+  // Corporate HQ Address
+  address: {
+    streetAddress: "B203, Vijayalakshmi Apartments, No. 14, No. 17, Kaggadasapura, Bangalore North",
+    addressLocality: "Bangalore",
+    addressRegion: "Karnataka",
+    postalCode: "560093",
+    addressCountry: "IN"
+  },
+
+  // Notable Developed Websites & Platforms
+  developedPlatforms: [
+    {
+      name: "Oxyfied",
+      url: "https://oxyfied.com",
+      description: "Web platform engineered and developed by Lucid8 Technologies."
+    }
+  ],
+
   // Social / Links
   socialLinks: {
     github: "https://github.com/lucid8-technologies",
