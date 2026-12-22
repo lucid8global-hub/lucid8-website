@@ -141,7 +141,7 @@ export default function Footer() {
         {/* Bottom Panel */}
         <div className="mt-16 pt-8 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-xs text-slate-500">
-            © 2026 Lucid8 Technologies. All rights reserved. Software &amp; AI Development in Kerala &amp; Bangalore.
+            © 2026 Lucid8 Technologies. All rights reserved.
           </div>
           <div className="flex space-x-6 text-xs text-slate-500">
             <Link href="/privacy-policy" className="hover:text-slate-900 transition-colors">
