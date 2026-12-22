@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-50: #f0fdfa; /* teal-50 */
+  --color-navy-100: #ccfbf1; /* teal-100 */
+  --color-navy-200: #99f6e4; /* teal-200 */
+  --color-navy-300: #5eead4; /* teal-300 */
+  --color-navy-400: #2dd4bf; /* teal-400 */
+  --color-navy-500: #14b8a6; /* teal-500 */
+  --color-navy-600: #0d9488; /* teal-600 */
+  --color-navy-700: #0f766e; /* teal-700 */
+  --color-navy-800: #e2e8f0; /* slate-200 */
+  --color-navy-900: #f8fafc; /* slate-50 */
+  --color-navy-950: #ffffff; /* pure white */
+
+  --color-brand-blue: #b45309; /* amber-700 */
+  --color-brand-cyan: #d97706; /* amber-600 */
+  --color-brand-purple: #ea580c; /* orange-600 */
+  --color-brand-white: #ffffff;
+  --color-brand-dark: #111827; /* gray-900 primary ink */
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+}
+
+/* Lucid8 clean, editorial white & teal engineering aesthetic */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+/* Subtle architectural patterns for white background */
+.bg-grid-pattern {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #111827 20%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #111827 0%, #ea580c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawerBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerPanelIn {
+  from {
+    opacity: 0.4;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes menuItemSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-44px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-backdrop {
+  animation: drawerBackdropIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-panel {
+  animation: drawerPanelIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-menu-item-ltr {
+  animation: menuItemSlideRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes drawerBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes drawerPanelOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes menuItemSlideLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+
+.animate-drawer-backdrop-out {
+  animation: drawerBackdropOut 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both;
+}
+
+.animate-drawer-panel-out {
+  animation: drawerPanelOut 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+  will-change: transform, opacity;
+}
+
+.animate-submenu-panel-out {
+  animation: drawerPanelOut 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-menu-item-rtl {
+  animation: menuItemSlideLeft 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Focus outline styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
+
