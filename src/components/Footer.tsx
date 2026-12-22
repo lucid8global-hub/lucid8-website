@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { MessageSquare, Mail } from "lucide-react";
+import { MessageSquare, Mail, MapPin } from "lucide-react";
 
 export default function Footer() {
   const serviceLinks = [
@@ -68,6 +68,13 @@ export default function Footer() {
                 >
                   lucid8global@gmail.com
                 </a>
+              </div>
+              <div className="flex items-start space-x-3 pt-1">
+                <MapPin className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                <div className="text-xs text-slate-600 leading-relaxed">
+                  <span className="font-semibold text-slate-800 block">Corporate HQ</span>
+                  B203, Vijayalakshmi Apartments, No. 14, No. 17, Kaggadasapura, Bangalore North, Bangalore, Karnataka, 560093, India
+                </div>
               </div>
             </div>
           </div>
@@ -142,9 +149,6 @@ export default function Footer() {
             </Link>
             <Link href="/terms-of-service" className="hover:text-slate-900 transition-colors">
               Terms of Service
-            </Link>
-            <Link href="/sitemap.xml" className="hover:text-slate-900 transition-colors">
-              Sitemap
             </Link>
           </div>
         </div>

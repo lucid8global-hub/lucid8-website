@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { MessageSquare, Mail, ShieldCheck } from "lucide-react";
+import { MessageSquare, Mail, ShieldCheck, MapPin } from "lucide-react";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import ContactForm from "../../components/ContactForm";
 
@@ -87,6 +87,17 @@ export default function ContactPage() {
                     </a>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Corporate HQ */}
+            <div className="bg-white border border-slate-200 shadow-sm p-6 rounded-2xl flex items-start space-x-3 text-slate-600">
+              <MapPin className="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 font-jakarta block">Corporate HQ</span>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  B203, Vijayalakshmi Apartments, No. 14, No. 17, Kaggadasapura, Bangalore North, Bangalore, Karnataka, 560093, India
+                </p>
               </div>
             </div>
 

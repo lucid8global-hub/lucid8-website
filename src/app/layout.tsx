@@ -3,7 +3,6 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import WhatsAppButton from "../components/WhatsAppButton";
 import JsonLd, { getOrganizationSchema, getWebSiteSchema } from "../components/JsonLd";
 import { siteConfig } from "../data/seo/site";
 
@@ -53,7 +52,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <WhatsAppButton />
       </body>
     </html>
   );
