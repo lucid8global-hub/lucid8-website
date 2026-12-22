@@ -14,17 +14,6 @@ export default function Footer() {
     { name: "E-Learning Platforms", href: "/services/e-learning-development" },
   ];
 
-  const locationLinks = [
-    { name: "Kerala", href: "/locations/kerala" },
-    { name: "Kochi", href: "/locations/kochi" },
-    { name: "Kannur", href: "/locations/kannur" },
-    { name: "Kozhikode", href: "/locations/kozhikode" },
-    { name: "Thiruvananthapuram", href: "/locations/thiruvananthapuram" },
-    { name: "Thrissur", href: "/locations/thrissur" },
-    { name: "Bangalore", href: "/locations/bangalore" },
-    { name: "Indiranagar", href: "/locations/bangalore/indiranagar" },
-  ];
-
   const companyLinks = [
     { name: "About Us", href: "/about" },
     { name: "Case Studies", href: "/case-studies" },
@@ -46,7 +35,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-              Lucid8 Technologies is a software and AI development company in Kerala and Bangalore building custom software, web applications, mobile apps, AI solutions, e-commerce platforms, e-learning systems and digital products.
+              Lucid8 Technologies is a software and AI development company in Bangalore building custom software, web applications, mobile apps, AI solutions, e-commerce platforms, e-learning systems and digital products.
             </p>
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
@@ -98,26 +87,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 2: Locations */}
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 font-jakarta mb-5">
-              Locations
-            </h3>
-            <ul className="space-y-3">
-              {locationLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Link
-                    href={link.href}
-                    className="text-sm hover:text-brand-cyan transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Company */}
+          {/* Column 2: Company */}
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 font-jakarta mb-5">
               Company
