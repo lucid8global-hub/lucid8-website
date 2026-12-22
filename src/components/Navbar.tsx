@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from "react"
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import LucyAIChatbot from "./LucyAIChatbot";
 import {
   X,
   Search,
@@ -615,77 +616,9 @@ export default function Navbar() {
       )}
 
       {/* =======================================================
-          ASK LUCY AI MODAL
+          ASK LUCY AI CHATBOT MODAL
       ======================================================== */}
-      {searchOpen && (
-        <div className="fixed inset-0 z-[70] flex items-start justify-center pt-16 sm:pt-28 px-3 sm:px-4">
-          <div
-            onClick={() => setSearchOpen(false)}
-            className="fixed inset-0 bg-slate-900/35 backdrop-blur-xs"
-          />
-          <div className="relative z-10 w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up">
-            <div className="flex items-center px-4 py-3.5 border-b border-slate-200 gap-3">
-              <div className="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center flex-shrink-0">
-                <Search className="w-3.5 h-3.5 text-slate-700" />
-              </div>
-              <input
-                type="text"
-                autoFocus
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Ask Lucy AI about services, AI solutions, industries, or pages..."
-                className="w-full text-sm text-slate-900 placeholder-slate-400 bg-transparent focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setSearchOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 rounded-md"
-                aria-label="Close Lucy AI"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="max-h-[60vh] overflow-y-auto divide-y divide-slate-100">
-              {filteredSearchItems.length > 0 ? (
-                filteredSearchItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeAll}
-                    className="flex items-center justify-between px-5 py-3.5 hover:bg-slate-50 transition-colors group"
-                  >
-                    <div>
-                      <div className="text-sm font-semibold text-slate-900 group-hover:text-[#0f766e]">
-                        {item.name}
-                      </div>
-                      <div className="text-xs text-slate-500">{item.desc}</div>
-                    </div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
-                      {item.category}
-                    </span>
-                  </Link>
-                ))
-              ) : (
-                <div className="px-5 py-10 text-center text-sm text-slate-500">
-                  No matching services or pages found for &quot;{searchQuery}&quot;.
-                </div>
-              )}
-            </div>
-
-            <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-              <span>Press Esc to close</span>
-              <Link
-                href="/contact"
-                onClick={closeAll}
-                className="font-semibold text-[#0f766e] hover:underline"
-              >
-                Need custom consulting? Contact Us →
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+      <LucyAIChatbot open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }
