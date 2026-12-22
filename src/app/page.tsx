@@ -10,6 +10,7 @@ import LatestHighlights from "../components/LatestHighlights";
 import SolutionsStudio from "../components/SolutionsStudio";
 import ProductShowcase from "../components/ProductShowcase";
 import Reveal from "../components/Reveal";
+import ScrollReveal from "../components/ScrollReveal";
 import { siteConfig } from "../data/seo/site";
 
 export const metadata: Metadata = {
@@ -129,7 +130,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <Reveal>
             <div>
-              <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+              <ScrollReveal variant="blur-in" className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#b45309]">
                   Engagement Models
                 </span>
@@ -139,12 +140,14 @@ export default function Home() {
                 <p className="text-sm text-slate-600">
                   Choose the delivery model that matches your product stage, timeline, and engineering goals.
                 </p>
-              </div>
+              </ScrollReveal>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                {engagementModels.map((model) => (
-                  <div
+                {engagementModels.map((model, idx) => (
+                  <ScrollReveal
                     key={model.title}
+                    variant={idx === 0 ? "slide-left" : idx === 1 ? "zoom-in" : "slide-right"}
+                    delay={idx * 100}
                     className={`rounded-2xl p-7 flex flex-col justify-between border transition-all duration-300 ${
                       model.featured
                         ? "bg-[#0b101b] text-white border-amber-400/50 shadow-xl ring-1 ring-amber-400/30"
@@ -215,7 +218,7 @@ export default function Home() {
                         <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                       </Link>
                     </div>
-                  </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
