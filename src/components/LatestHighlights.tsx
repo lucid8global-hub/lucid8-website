@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 const rightHighlights = [
   {
@@ -30,16 +31,18 @@ export default function LatestHighlights() {
     <section className="py-16 sm:py-24 bg-gradient-to-br from-[#d9dfef] via-[#e8ebf7] to-[#e1ddf2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <h2 className="text-3xl sm:text-4xl font-light tracking-[-0.02em] text-[#111827] font-jakarta mb-8 sm:mb-10">
-          Latest Highlights
-        </h2>
+        <ScrollReveal variant="blur-in">
+          <h2 className="text-3xl sm:text-4xl font-light tracking-[-0.02em] text-[#111827] font-jakarta mb-8 sm:mb-10">
+            Latest Highlights
+          </h2>
+        </ScrollReveal>
 
         {/* 3-Column Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* =====================================================
               LEFT COLUMN: 2 STACKED CASE STUDY / MEDIA CARDS
           ====================================================== */}
-          <div className="lg:col-span-3 flex flex-col gap-5">
+          <ScrollReveal variant="slide-left" delay={60} className="lg:col-span-3 flex flex-col gap-5">
             {/* Card 1 */}
             <Link
               href="/case-studies/distributed-transaction-middleware"
@@ -93,12 +96,12 @@ export default function LatestHighlights() {
                 <span className="text-xs text-slate-500">Architecture</span>
               </div>
             </Link>
-          </div>
+          </ScrollReveal>
 
           {/* =====================================================
               CENTER COLUMN: LARGE FEATURED HIGHLIGHT CARD
           ====================================================== */}
-          <div className="lg:col-span-6">
+          <ScrollReveal variant="zoom-in" delay={120} className="lg:col-span-6">
             <Link
               href="/services/ai-development"
               className="group h-full flex flex-col rounded-xl overflow-hidden bg-white/85 backdrop-blur-md border border-white/90 shadow-xs hover:bg-white hover:shadow-lg transition-all duration-300"
@@ -140,12 +143,12 @@ export default function LatestHighlights() {
                 </p>
               </div>
             </Link>
-          </div>
+          </ScrollReveal>
 
           {/* =====================================================
               RIGHT COLUMN: 4 COMPACT INSIGHT / NEWS CARDS
           ====================================================== */}
-          <div className="lg:col-span-3 flex flex-col gap-4 justify-between">
+          <ScrollReveal variant="slide-right" delay={180} className="lg:col-span-3 flex flex-col gap-4 justify-between">
             {rightHighlights.map((item) => (
               <Link
                 key={item.href}
@@ -164,7 +167,7 @@ export default function LatestHighlights() {
                 </span>
               </Link>
             ))}
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
