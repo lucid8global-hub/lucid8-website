@@ -24,7 +24,6 @@ export function getOrganizationSchema() {
     url: siteConfig.url,
     logo: siteConfig.logo,
     email: siteConfig.email,
-    telephone: siteConfig.phone,
     description: siteConfig.description,
     address: {
       "@type": "PostalAddress",
@@ -36,15 +35,13 @@ export function getOrganizationSchema() {
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: siteConfig.phone,
       email: siteConfig.email,
       contactType: "customer service",
       areaServed: "IN",
       availableLanguage: ["English", "Malayalam", "Hindi", "Kannada"]
     },
     sameAs: [
-      siteConfig.socialLinks.github,
-      siteConfig.socialLinks.whatsapp
+      siteConfig.socialLinks.github
     ],
     subjectOf: siteConfig.developedPlatforms.map((platform) => ({
       "@type": "WebSite",
@@ -139,7 +136,6 @@ export function getLocalBusinessSchema({
     name: `${siteConfig.name} - ${locationName}`,
     description,
     url: `${siteConfig.url}${url}`,
-    telephone: siteConfig.phone,
     email: siteConfig.email,
     priceRange: "$$",
     provider: {

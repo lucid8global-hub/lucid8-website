@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { X, Send, Sparkles, ArrowRight, Phone, Mail, MapPin } from "lucide-react";
+import { X, Send, Sparkles, ArrowRight, Mail, MapPin } from "lucide-react";
 
 interface ChatMessage {
   id: string;
@@ -41,13 +41,11 @@ function generateLucyResponse(input: string): Omit<ChatMessage, "id" | "role"> {
     return {
       text:
         "You can reach Lucid8 Technologies directly:\n" +
-        "• Phone / WhatsApp: +91 82811 84608\n" +
         "• Email: lucid8global@gmail.com\n" +
-        "• Corporate HQ: B203, Vijayalakshmi Apartments, No. 14, No. 17, Kaggadasapura, Bangalore North, Bangalore, Karnataka, 560093, India\n" +
-        "We serve clients across Kerala (Kochi, Kannur, Kozhikode, Trivandrum, Thrissur) and Bangalore.",
+        "• Corporate HQ: B203, Vijayalakshmi Apartments, No. 14, No. 17, Kaggadasapura, Bangalore North, Bangalore, Karnataka, 560093, India",
       links: [
         { label: "Contact Us", href: "/contact" },
-        { label: "Chat on WhatsApp", href: "https://wa.me/918281184608", external: true },
+        { label: "Email Us", href: "mailto:lucid8global@gmail.com", external: true },
       ],
     };
   }
@@ -55,10 +53,10 @@ function generateLucyResponse(input: string): Omit<ChatMessage, "id" | "role"> {
   if (q.includes("demo") || q.includes("quote") || q.includes("price") || q.includes("cost") || q.includes("consult")) {
     return {
       text:
-        "We'd be happy to schedule a personalized demo or technical consultation with our architects. You can request a demo online or message us directly on WhatsApp.",
+        "We'd be happy to schedule a personalized demo or technical consultation with our architects. You can request a demo online or email us directly at lucid8global@gmail.com.",
       links: [
         { label: "Request Demo", href: "/contact?type=demo" },
-        { label: "Chat on WhatsApp", href: "https://wa.me/918281184608", external: true },
+        { label: "Email Us", href: "mailto:lucid8global@gmail.com", external: true },
       ],
     };
   }
@@ -327,9 +325,6 @@ export default function LucyAIChatbot({ open, onClose }: LucyAIChatbotProps) {
         {/* Footer Info */}
         <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1">
-              <Phone className="w-3 h-3 text-amber-600" /> +91 82811 84608
-            </span>
             <span className="inline-flex items-center gap-1">
               <Mail className="w-3 h-3 text-amber-600" /> lucid8global@gmail.com
             </span>

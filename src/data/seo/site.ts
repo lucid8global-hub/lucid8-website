@@ -5,8 +5,6 @@ export const siteConfig = {
   url: "https://lucid8.in",
   logo: "https://lucid8.in/lucid8.png",
   email: "lucid8global@gmail.com",
-  phone: "+91 82811 84608",
-  whatsapp: "https://wa.me/918281184608",
   description:
     "Lucid8 Technologies is a software and AI development company in Kerala and Bangalore building custom software, web applications, mobile apps, AI solutions, e-commerce platforms, e-learning systems and digital products.",
   
@@ -61,7 +59,6 @@ export const siteConfig = {
 
   // Social / Links
   socialLinks: {
-    github: "https://github.com/lucid8-technologies",
-    whatsapp: "https://wa.me/918281184608"
+    github: "https://github.com/lucid8-technologies"
   }
 };

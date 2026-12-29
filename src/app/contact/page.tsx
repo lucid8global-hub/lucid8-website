@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { MessageSquare, Mail, ShieldCheck, MapPin } from "lucide-react";
+import { Mail, ShieldCheck, MapPin } from "lucide-react";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import ContactForm from "../../components/ContactForm";
 
@@ -42,32 +42,10 @@ export default function ContactPage() {
             <div className="space-y-6 bg-white border border-slate-200 shadow-sm p-8 rounded-2xl">
               <h2 className="text-xl font-bold text-slate-900 font-jakarta">Contact Details</h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Choose the channel that fits your timeline. We respond to emails and WhatsApp messages within 24 business hours.
+                We respond to all email inquiries within 24 business hours.
               </p>
 
               <div className="space-y-4 pt-2">
-                {/* WhatsApp Card */}
-                <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3 group hover:border-emerald-500/40 transition-colors">
-                  <div className="flex items-center space-x-3 text-emerald-700">
-                    <MessageSquare className="w-5 h-5 fill-emerald-500/10" />
-                    <span className="text-sm font-bold font-jakarta">WhatsApp Lead Direct</span>
-                  </div>
-                  <p className="text-xs text-slate-600">
-                    Ideal for rapid consultations, pricing checks, and initial scheduling discussions.
-                  </p>
-                  <div>
-                    <a
-                      href="https://wa.me/918281184608?text=Hello%20Lucid8%2C%20I%20would%2520like%2520to%2520discuss%2520a%2520project."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-bold text-emerald-700 hover:text-emerald-600 transition-colors flex items-center"
-                    >
-                      <span>Start a Conversation on WhatsApp</span>
-                      <ArrowRightIcon className="w-3 h-3 ml-1" />
-                    </a>
-                  </div>
-                </div>
-
                 {/* Email Card */}
                 <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3 group hover:border-brand-blue/40 transition-colors">
                   <div className="flex items-center space-x-3 text-brand-blue">

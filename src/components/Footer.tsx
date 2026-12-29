@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { MessageSquare, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
 export default function Footer() {
   const serviceLinks = [
@@ -38,17 +38,6 @@ export default function Footer() {
               Lucid8 Technologies is a software and AI development company in Bangalore building custom software, web applications, mobile apps, AI solutions, e-commerce platforms, e-learning systems and digital products.
             </p>
             <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <MessageSquare className="w-4 h-4 text-brand-cyan" />
-                <a
-                  href="https://wa.me/918281184608"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-slate-800 hover:text-brand-cyan transition-colors"
-                >
-                  +91 82811 84608
-                </a>
-              </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 text-brand-blue" />
                 <a
