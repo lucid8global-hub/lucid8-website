@@ -314,7 +314,7 @@ export default async function ServiceDetailPage({
         <div className="mt-16 p-8 bg-slate-50 border border-slate-200 rounded-2xl text-center space-y-6">
           <h3 className="text-xl font-bold text-slate-900 font-jakarta">Have a specific request regarding this service?</h3>
           <p className="text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
-            Connect with our engineering specialists on WhatsApp or submit a formal inquiry form to receive technical feedback.
+            Connect with our engineering specialists via email or submit a formal inquiry form to receive technical feedback.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
@@ -330,14 +330,6 @@ export default async function ServiceDetailPage({
             >
               Contact Us
             </Link>
-            <a
-              href={`https://wa.me/918281184608?text=Hello%20Lucid8%2C%20I%20would%20like%20to%20discuss%20${encodeURIComponent(service.title)}.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-lg text-sm font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50"
-            >
-              Consult via WhatsApp
-            </a>
           </div>
         </div>
 

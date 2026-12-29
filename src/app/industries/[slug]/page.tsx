@@ -383,14 +383,6 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
             >
               Consult with an Expert
             </Link>
-            <a
-              href={`https://wa.me/918281184608?text=Hello%20Lucid8%2C%20I%20would%20like%20to%20discuss%2520technical%20solutions%20for%2520the%2520${slug}%2520industry.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-lg text-sm font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50"
-            >
-              Inquire via WhatsApp
-            </a>
           </div>
         </div>
 
