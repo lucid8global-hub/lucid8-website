@@ -25,11 +25,9 @@ interface Enquiry {
   createdAt: string;
 }
 
-const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL || "lucid8global@gmail.com";
-const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "jiswin@2003";
-
 export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
@@ -40,16 +38,21 @@ export default function AdminPage() {
   const [statusFilter, setStatusFilter] = useState<"all" | "new" | "contacted" | "closed">("all");
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      try {
-        if (window.sessionStorage.getItem("lucid8_admin_auth") === "1") {
+    let active = true;
+    fetch("/api/admin/auth", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data?.authenticated) {
           setAuthenticated(true);
         }
-      } catch {
-        // Ignore storage errors
-      }
-    }, 0);
-    return () => clearTimeout(timer);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setCheckingAuth(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const fetchEnquiries = async () => {
@@ -73,33 +76,30 @@ export default function AdminPage() {
     return () => clearTimeout(timer);
   }, [authenticated]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (
-      email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase() &&
-      password === ADMIN_PASSWORD
-    ) {
-      setAuthenticated(true);
-      setAuthError("");
-      try {
-        window.sessionStorage.setItem("lucid8_admin_auth", "1");
-      } catch {
-        // Ignore storage errors
+    setAuthError("");
+    try {
+      const res = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      if (res.ok) {
+        setAuthenticated(true);
+      } else {
+        setAuthError("Invalid email or password. Please try again.");
       }
-    } else {
-      setAuthError("Invalid email or password. Please try again.");
+    } catch {
+      setAuthError("Authentication failed. Please try again.");
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await fetch("/api/admin/auth", { method: "DELETE" }).catch(() => {});
     setAuthenticated(false);
     setEmail("");
     setPassword("");
-    try {
-      window.sessionStorage.removeItem("lucid8_admin_auth");
-    } catch {
-      // Ignore storage errors
-    }
   };
 
   const updateStatus = async (id: string, status: Enquiry["status"]) => {
@@ -142,6 +142,14 @@ export default function AdminPage() {
     }),
     [enquiries]
   );
+
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen bg-slate-50 pt-32 pb-20 px-4 flex items-center justify-center text-sm text-slate-500">
+        Verifying session...
+      </div>
+    );
+  }
 
   if (!authenticated) {
     return (

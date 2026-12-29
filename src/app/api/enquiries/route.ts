@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
+import { decryptText, encryptText, isAdminAuthenticated } from "@/lib/security";
 
 export interface Enquiry {
   id: string;
@@ -16,12 +17,13 @@ export interface Enquiry {
 }
 
 const DATA_DIR = path.join(process.cwd(), "data");
-const DATA_FILE = path.join(DATA_DIR, "enquiries.json");
+const ENC_FILE = path.join(DATA_DIR, "enquiries.enc");
 
 async function readEnquiries(): Promise<Enquiry[]> {
   try {
-    const raw = await fs.readFile(DATA_FILE, "utf-8");
-    const parsed = JSON.parse(raw);
+    const raw = await fs.readFile(ENC_FILE, "utf-8");
+    const decrypted = decryptText(raw.trim());
+    const parsed = JSON.parse(decrypted);
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -30,10 +32,14 @@ async function readEnquiries(): Promise<Enquiry[]> {
 
 async function writeEnquiries(enquiries: Enquiry[]): Promise<void> {
   await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(DATA_FILE, JSON.stringify(enquiries, null, 2), "utf-8");
+  const encrypted = encryptText(JSON.stringify(enquiries));
+  await fs.writeFile(ENC_FILE, encrypted, "utf-8");
 }
 
 export async function GET() {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   const enquiries = await readEnquiries();
   const sorted = [...enquiries].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
@@ -70,13 +76,16 @@ export async function POST(request: Request) {
     enquiries.unshift(newEnquiry);
     await writeEnquiries(enquiries);
 
-    return NextResponse.json({ enquiry: newEnquiry }, { status: 201 });
+    return NextResponse.json({ enquiry: { id: newEnquiry.id } }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Failed to save enquiry." }, { status: 500 });
   }
 }
 
 export async function PATCH(request: Request) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const body = await request.json();
     const { id, status } = body ?? {};
@@ -101,6 +110,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
