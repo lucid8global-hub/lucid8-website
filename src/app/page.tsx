@@ -274,14 +274,6 @@ export default function Home() {
               >
                 Talk to an Expert
               </Link>
-              <a
-                href="https://wa.me/918281184608?text=Hello%20Lucid8%2C%20I%20would%20like%20to%20discuss%20a%20project."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-sm font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 transition-colors"
-              >
-                Chat on WhatsApp
-              </a>
             </div>
           </div>
         </Reveal>

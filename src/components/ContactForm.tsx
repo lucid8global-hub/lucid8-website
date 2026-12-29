@@ -44,8 +44,12 @@ export default function ContactForm() {
     setStatus("loading");
 
     try {
-      // Simulate enterprise secure form submission (API response simulation)
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) throw new Error("Failed to submit enquiry");
       setStatus("success");
       setFormData({
         name: "",
